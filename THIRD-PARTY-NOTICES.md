@@ -1,9 +1,19 @@
 # Third-party notices
 
-The initial source tree and distributions contain no third-party source code,
-tests, documentation, model weights, or assets. Spark and Hugging Face
-dependencies are optional and installed separately; their packages retain
-their own upstream license terms.
+The source tree and distributions contain no third-party source code, tests,
+documentation, model weights, or assets. Optional runtime dependencies are
+installed as separate distributions and retain their upstream license terms:
+
+- PySpark 3.5.8 (`spark` extra): Apache-2.0; see the
+  [Spark license](https://github.com/apache/spark/blob/master/LICENSE).
+- Transformers (`huggingface` extra): Apache-2.0; see the
+  [Transformers license](https://github.com/huggingface/transformers/blob/main/LICENSE).
+- PyTorch (`huggingface` extra): BSD 3-Clause terms; see the
+  [PyTorch license](https://github.com/pytorch/pytorch/blob/main/LICENSE).
+
+`uv.lock` records the versions resolved for development and CI. No dependency
+source is copied into this repository. Recheck upstream terms when changing
+dependencies or bundling third-party material.
 
 The PySparky reusable workflow at commit
 `b4ae890bded57793705ad7f1e514a6e8741912f3` invokes:

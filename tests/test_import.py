@@ -6,6 +6,7 @@ def test_base_import_does_not_load_optional_backends() -> None:
     code = """
 import sys
 import pysparky_ai
+import pysparky_ai.huggingface
 
 for module in ("pyspark", "transformers", "torch"):
     assert not any(

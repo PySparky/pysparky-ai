@@ -61,6 +61,16 @@ def check_source(root: Path) -> str:
     notices = (root / "THIRD-PARTY-NOTICES.md").read_text(encoding="utf-8")
     if "no third-party source code" not in notices.lower():
         fail("THIRD-PARTY-NOTICES.md must describe the initial material inventory")
+    for marker in (
+        "PySpark 3.5.8 (`spark` extra): Apache-2.0",
+        "Transformers (`huggingface` extra): Apache-2.0",
+        "PyTorch (`huggingface` extra): BSD 3-Clause terms",
+        "github.com/apache/spark/blob/master/LICENSE",
+        "github.com/huggingface/transformers/blob/main/LICENSE",
+        "github.com/pytorch/pytorch/blob/main/LICENSE",
+    ):
+        if marker not in notices:
+            fail(f"THIRD-PARTY-NOTICES.md is missing {marker!r}")
     return normalize(license_text)
 
 

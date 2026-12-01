@@ -9,15 +9,22 @@ remain unchanged. See [Provenance](PROVENANCE.md) and
 ## Status
 
 The package scaffold is in place, but no inference adapter has been released.
-The first planned adapter targets Hugging Face text generation. It will not
-load models or download files during package import.
+The first adapter targets Hugging Face text generation with preloaded model and
+tokenizer objects. The package does not load models or download files during
+package import.
 
 ## Optional dependencies
 
-The base package has no mandatory runtime dependencies. Install the `spark`
-extra for the tested local Spark version, or the `huggingface` extra when using
-the model backend. The Hugging Face and Torch dependencies are not imported by
-the base package.
+The base package has no mandatory runtime dependencies. Install both optional
+extras to use the Spark adapter with Transformers and Torch:
+
+```sh
+pip install 'pysparky-ai[spark,huggingface]'
+```
+
+Neither PySpark nor the Hugging Face and Torch packages are imported by the
+base package. See the [Hugging Face adapter guide](docs/huggingface.md) for
+the API and its execution limits.
 
 ## Development
 
@@ -36,8 +43,7 @@ uv run --no-sync python scripts/check_license_consistency.py --dist dist
 ```
 
 The tested CI tuples are Python 3.10.22 and 3.11.18 with Temurin 17 and
-PySpark 3.5.8. See [issue #1](https://github.com/PySparky/pysparky-ai/issues/1)
-for package setup.
+PySpark 3.5.8.
 
 ## License
 
