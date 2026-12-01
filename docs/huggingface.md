@@ -38,7 +38,8 @@ result = input_df.withColumn("summary", generate_text("text"))
 
 Replace the model ID and revision with artifacts approved for your deployment.
 Use a fixed tag or commit hash for reproducible model loading instead of a
-or model trust settings. `build_text_generation_udf` accepts already-loaded
+mutable revision. Do not enable remote model code unless it has been reviewed
+for your environment. `build_text_generation_udf` accepts already-loaded
 broadcast objects and accesses their `.value` properties from its worker
 callable, so resolving the model and tokenizer is not done by the UDF factory
 on the driver.
