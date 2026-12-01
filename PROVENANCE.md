@@ -9,6 +9,17 @@ The legacy `pysparky-pyspark-helper` repository retains its existing
 CC0-1.0 license and history. Its implementation is not included here and is
 not a dependency of this package. No prior CC0 grant is changed or restricted.
 
+Before implementing the text-generation adapter, the legacy
+`pysparky/functions/ai/llm.py` history was reviewed. Its initial implementation
+is commit `bcc87cc7ad90028d170a9af6a478d65ed219cc07` (2025-07-04); the core
+repository carried CC0-1.0 at that revision and still does. Git records the
+commit author, but that metadata alone does not establish broader copyright
+ownership. Conflicting MIT package metadata was not treated as a relicensing
+grant or as overriding the CC0-1.0 LICENSE. The new adapter is authored from the
+owner-approved migration specification and the documented prompt/output
+behavior; no legacy source, tests, notebook cells, or examples are copied or
+adapted.
+
 Original code and documentation in this repository are licensed under MIT.
 The `mise.toml` and `pyproject.toml` structure follows the MIT-licensed
 maintainer templates in `PySparky/.github`; no runtime code is copied from that
