@@ -1,8 +1,9 @@
-"""Check MIT declarations in source, wheel, and source distribution."""
+"""Check MIT declarations in source, release workflows, and distributions."""
 
 from __future__ import annotations
 
 import argparse
+import re
 import tarfile
 import zipfile
 from email.parser import Parser
@@ -57,6 +58,29 @@ def check_source(root: Path) -> str:
         fail("PROVENANCE.md must preserve the legacy CC0 provenance")
     if "No source code, tests, examples, or" not in provenance:
         fail("PROVENANCE.md must record the clean-room implementation decision")
+
+    for workflow_name in ("package.yml", "release-validation.yml"):
+        workflow_path = root / ".github" / "workflows" / workflow_name
+        if not workflow_path.is_file():
+            fail(f".github/workflows/{workflow_name} is missing")
+        workflow = workflow_path.read_text(encoding="utf-8")
+        if "license_check_script: scripts/check_license_consistency.py" not in workflow:
+            fail(f"{workflow_name} must invoke the MIT consistency check")
+        if not re.search(
+            r"uses:\s*PySparky/\.github/\.github/workflows/"
+            r"python-package\.yml@[0-9a-f]{40}",
+            workflow,
+        ):
+            fail(f"{workflow_name} must call the pinned PySparky package workflow")
+
+    release_workflow = (
+        root / ".github" / "workflows" / "release-validation.yml"
+    ).read_text(encoding="utf-8")
+    for marker in ("  push:", "    tags:", '      - "v*"', "  workflow_dispatch:"):
+        if marker not in release_workflow:
+            fail("release-validation.yml must run for version tags and manual dispatch")
+    if "uv publish" in release_workflow or "id-token: write" in release_workflow:
+        fail("release-validation.yml must validate artifacts without publishing")
 
     notices = (root / "THIRD-PARTY-NOTICES.md").read_text(encoding="utf-8")
     if "no third-party source code" not in notices.lower():

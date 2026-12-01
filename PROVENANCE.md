@@ -23,11 +23,15 @@ adapted.
 Original code and documentation in this repository are licensed under MIT.
 The `mise.toml` and `pyproject.toml` structure follows the MIT-licensed
 maintainer templates in `PySparky/.github`; no runtime code is copied from that
-repository. The package currently has no model adapter implementation.
+repository. The adapter is implemented in `src/pysparky_ai/huggingface.py`; the
+migration guide records its public import mapping and intentional behavior
+differences without copying the legacy implementation or tests. No PyPI release
+has been verified.
 
-The workflow calls `PySparky/.github/.github/workflows/python-package.yml` at
-immutable commit `b4ae890bded57793705ad7f1e514a6e8741912f3`. Referenced GitHub
-Actions execute externally and are not vendored into this repository.
+The package-validation and release-validation workflows call
+`PySparky/.github/.github/workflows/python-package.yml` at immutable commit
+`b4ae890bded57793705ad7f1e514a6e8741912f3`. Referenced GitHub Actions execute
+externally and are not vendored into this repository.
 
 Re-audit provenance before incorporating external implementation, tests,
 fixtures, examples, documentation, model assets, or other media. Record exact
