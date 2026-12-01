@@ -37,3 +37,7 @@ Re-audit provenance before incorporating external implementation, tests,
 fixtures, examples, documentation, model assets, or other media. Record exact
 sources, license terms, retained notices, and affected files here and in
 `THIRD-PARTY-NOTICES.md`.
+
+The repository-level `AGENTS.md` was written from PySparky issue #11 and the
+owner's one-board decision. It is original project guidance; no third-party
+policy text or implementation code was copied, and no license scope changed.
