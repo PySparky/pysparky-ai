@@ -62,8 +62,21 @@ run again, so inference code must not rely on exactly-once execution or
 external side effects.
 
 Broadcasting transfers model data to executors, but each Python worker may
-materialize its own model object and consume substantial memory. This adapter
-does not guarantee one model copy per executor or a particular worker reuse
-policy. Validate model size, executor memory, worker count, and task
-parallelism on representative infrastructure before using it at scale. The
-test suite uses synthetic models and makes no network calls.
+materialize its own model object and consume substantial memory. In Spark
+3.5.8, `spark.python.worker.reuse` defaults to `true`; with reuse enabled, a
+fixed set of Python workers can serve multiple tasks. `Broadcast.value` lazily
+loads and caches its value on the worker-side broadcast object, so a reused
+worker can retain the model between tasks while that broadcast remains
+registered. A worker restart, disabled reuse, or executor replacement may
+materialize the model again. This does not guarantee one model copy per
+executor; concurrent Python workers can each hold a copy.
+
+The adapter does not create a second model cache or manage broadcast cleanup.
+The caller owns the broadcasts and must keep them valid while Spark actions use
+the UDF. After the last use, the caller may call `unpersist()` to remove cached
+executor copies or `destroy()` to invalidate the broadcast and its metadata.
+Validate model size, executor memory, worker count, and task parallelism on
+representative infrastructure before using it at scale. The test suite uses
+synthetic models and makes no network calls. See the Spark 3.5.8
+[configuration reference](https://spark.apache.org/docs/3.5.8/configuration.html)
+and [PySpark Broadcast API](https://spark.apache.org/docs/3.5.8/api/python/reference/api/pyspark.Broadcast.html).
